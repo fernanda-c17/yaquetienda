@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedMarket | Tu Tienda Favorita</title>
+    <style>
+        /* Nueva Paleta de Colores: Rojos Claros, Corales y Blancos Minimalistas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fbf8f8;
+            color: #4a3b3b;
+        }
+
+        /* Barra de Navegación Rediseñada */
+        header {
+            background-color: #ffffff;
+            color: #333;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(255, 77, 77, 0.08);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ff4d4d;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .search-bar {
+            flex-grow: 0.4;
+            display: flex;
+            border: 2px solid #ffe5e5;
+            border-radius: 25px;
+            overflow: hidden;
+            background-color: #fff;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus-within {
+            border-color: #ff6666;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #4a3b3b;
+        }
+
+        .search-bar button {
+            background-color: #ff6666;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #ff4d4d;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d4d;
+        }
+
+        /* Bloque de Usuario */
+        .user-status-block {
+            margin-left: 30px;
+            text-align: left;
+            border-left: 2px solid #ffe5e5;
+            padding-left: 15px;
+            font-size: 13px;
+        }
+
+        .user-status-block span {
+            display: block;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .user-status-block a {
+            color: #ff3333;
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 12px;
+            margin-left: 0;
+            cursor: pointer;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Banner con Degradado Rojo Claro / Coral */
+        .banner {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: left;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.2);
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        /* Tarjeta de Registro */
+        .auth-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid #ffebeb;
+            margin-bottom: 40px;
+        }
+
+        .auth-card h2 {
+            color: #ff4d4d;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ffe5e5;
+            border-radius: 8px;
+            outline: none;
+            background-color: #fffbfb;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #ff6666;
+        }
+
+        .btn-submit {
+            background-color: #ff4d4d;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 77, 77, 0.2);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #e63939;
+            transform: translateY(-1px);
+        }
+
+        /* Rediseño de Cuadrícula de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f5ebeb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(255, 77, 77, 0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            height: 44px;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 22px;
+            color: #ff4d4d;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            background-color: #fff0f0;
+            border: 1px solid #ffcccc;
+            border-radius: 25px;
+            padding: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+            color: #ff4d4d;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #ff4d4d;
+            border-color: #ff4d4d;
+            color: white;
+        }
+
+        /* Secciones ocultas (Historial) */
+        .hidden-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid #ffe5e5;
+            margin-bottom: 40px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #fff0f0;
+        }
+
+        /* Footer moderno en gris/rojo oscuro blando */
+        footer {
+            background-color: #2e2525;
+            color: #eccbcb;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo" onclick="restablecerTienda()">redmarket</a>
+        
+        <div class="search-bar">
+            <input type="text" id="input-busqueda" placeholder="¿Qué estás buscando hoy?">
+            <button onclick="buscarProductos()">Buscar</button>
+        </div>
+
+        <nav class="nav-links">
+            <a onclick="mostrarOfertas()">Ofertas Especiales</a>
+            <a onclick="mostrarHistorialSeccion()">Mis Compras</a>
+            <a onclick="verCarritoAlerta()" id="lbl-carrito">Carrito (0)</a>
+
+            <div class="user-status-block">
+                <span id="welcome-msg">Acceso Invitado</span>
+                <a id="btn-logout" style="display: none;" onclick="cerrarSesion()">Salir</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <div class="banner">
+            <h1>Descuentos de Temporada</h1>
+            <p>Disfruta de envíos gratuitos en todos nuestros artículos seleccionados de esta semana.</p>
+        </div>
+
+        <div id="registro-seccion" class="auth-card">
+            <h2>Ingreso Rápido</h2>
+            <p style="font-size: 13px; color: #8a7a7a; margin-bottom: 20px;">Inicia sesión para poder gestionar tu historial de pedidos en la nube local.</p>
+            <div class="form-group">
+                <label for="username">Nombre de Usuario o Email</label>
+                <input type="text" id="username" placeholder="Escribe tu alias aquí">
+            </div>
+            <button class="btn-submit" onclick="registrarUsuario()">Entrar a RedMarket</button>
+        </div>
+
+        <div id="historial-bloque" class="hidden-section">
+            <h2>Tu Historial de Compras Personalizado</h2>
+            <br>
+            <div id="historial-lista"></div>
+            <br>
+            <button class="btn-submit" style="width: auto;" onclick="cerrarSeccionHistorial()">Volver a la galería</button>
+        </div>
+
+        <h2 id="titulo-galeria">Productos Destacados</h2>
+        <br>
+        <div class="products-grid" id="contenedor-productos">
+            
+            <div class="product-card" data-name="smartphone de ultima generacion 128gb" data-price="299.99">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80" alt="Smartphone">
+                </div>
+                <div class="product-title">Smartphone de Última Generación - 128GB</div>
+                <div class="product-price">$299.99</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Smartphone de Última Generación - 128GB', 299.99)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="audifonos inalambricos con cancelacion de ruido" data-price="79.50">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Audífonos">
+                </div>
+                <div class="product-title">Audífonos Inalámbricos con Cancelación de Ruido</div>
+                <div class="product-price">$79.50</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Audífonos Inalámbricos con Cancelación de Ruido', 79.50)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="reloj inteligente deportivo impermeable" data-price="45.00">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Reloj Inteligente">
+                </div>
+                <div class="product-title">Reloj Inteligente Deportivo (Impermeable)</div>
+                <div class="product-price">$45.00</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Reloj Inteligente Deportivo (Impermeable)', 45.00)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="laptop portatil para estudiantes 8gb ram" data-price="499.99">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&q=80" alt="Laptop">
+                </div>
+                <div class="product-title">Laptop Portátil para Estudiantes - 8GB RAM</div>
+                <div class="product-price">$499.99</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Laptop Portátil para Estudiantes - 8GB RAM', 499.99)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="teclado mecanico rgb para gaming switches azules" data-price="59.99">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&q=80" alt="Teclado Mecánico">
+                </div>
+                <div class="product-title">Teclado Mecánico RGB para Gaming - Switches Azules</div>
+                <div class="product-price">$59.99</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Teclado Mecánico RGB para Gaming - Switches Azules', 59.99)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="monitor gamer de 27 full hd 144hz" data-price="189.50">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80" alt="Monitor Gamer">
+                </div>
+                <div class="product-title">Monitor Gamer de 27" Full HD 144Hz</div>
+                <div class="product-price">$189.50</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Monitor Gamer de 27\" Full HD 144Hz', 189.50)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="altavoz inteligente con asistente de voz integrado" data-price="34.99">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80" alt="Altavoz Inteligente">
+                </div>
+                <div class="product-title">Altavoz Inteligente con Asistente de Voz Integrado</div>
+                <div class="product-price">$34.99</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Altavoz Inteligente con Asistente de Voz Integrado', 34.99)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="lentes de sol clasicos con proteccion uv400 polarizados" data-price="19.99">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80" alt="Lentes de Sol">
+                </div>
+                <div class="product-title">Lentes de Sol Clásicos con Protección UV400 Polarizados</div>
+                <div class="product-price">$19.99</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Lentes de Sol Clásicos con Protección UV400 Polarizados', 19.99)">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card" data-name="zapatillas deportivas de running de alta resistencia" data-price="65.00">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=500&q=80" alt="Zapatillas Deportivas">
+                </div>
+                <div class="product-title">Zapatillas Deportivas de Running de Alta Resistencia</div>
+                <div class="product-price">$65.00</div>
+                <button class="btn-add" onclick="agregarAlCarrito('Zapatillas Deportivas de Running de Alta Resistencia', 65.00)">Agregar al carrito</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 RedMarket S.A. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        let contadorCarrito = 0;
+        let usuarioActual = null;
+        let itemsEnCarrito = [];
+
+        function buscarProductos() {
+            const consulta = document.getElementById('input-busqueda').value.toLowerCase().trim();
+            const tarjetas = document.querySelectorAll('.product-card');
+            let encontrados = 0;
+
+            tarjetas.forEach(tarjeta => {
+                const nombreProducto = tarjeta.getAttribute('data-name');
+                if (nombreProducto.includes(consulta)) {
+                    tarjeta.style.display = "flex";
+                    encontrados++;
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
+
+            document.getElementById('titulo-galeria').innerText = `Resultados para: "${document.getElementById('input-busqueda').value}" (${encontrados})`;
+        }
+
+        function restablecerTienda() {
+            document.getElementById('input-busqueda').value = "";
+            const tarjetas = document.querySelectorAll('.product-card');
+            tarjetas.forEach(t => t.style.display = "flex");
+            document.getElementById('titulo-galeria').innerText = "Productos Destacados";
+            cerrarSeccionHistorial();
+        }
+
+        function mostrarOfertas() {
+            const tarjetas = document.querySelectorAll('.product-card');
+            tarjetas.forEach(tarjeta => {
+                const precio = parseFloat(tarjeta.getAttribute('data-price'));
+                if (precio < 60) {
+                    tarjeta.style.display = "flex";
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
+            document.getElementById('titulo-galeria').innerText = "Ofertas Exclusivas (Menos de $60)";
+        }
+
+        function registrarUsuario() {
+            const campoNombre = document.getElementById('username').value.trim();
+            
+            if (campoNombre === "") {
+                alert("Escribe un nombre de usuario válido para registrarte.");
+                return;
+            }
+
+            usuarioActual = campoNombre;
+
+            if (!localStorage.getItem(usuarioActual)) {
+                localStorage.setItem(usuarioActual, JSON.stringify([]));
+                alert(`¡Usuario "${usuarioActual}" registrado con éxito!`);
+            } else {
+                alert(`¡Bienvenido de nuevo, ${usuarioActual}!`);
+            }
+
+            document.getElementById('welcome-msg').innerText = `Hola, ${usuarioActual}`;
+            document.getElementById('welcome-msg').style.color = "#ff4d4d";
+            document.getElementById('btn-logout').style.display = "inline";
+            document.getElementById('registro-seccion').style.display = "none";
+        }
+
+        function cerrarSesion() {
+            usuarioActual = null;
+            document.getElementById('welcome-msg').innerText = "Acceso Invitado";
+            document.getElementById('welcome-msg').style.color = "#666";
+            document.getElementById('btn-logout').style.display = "none";
+            document.getElementById('registro-seccion').style.display = "block";
+            cerrarSeccionHistorial();
+            alert("Has cerrado sesión.");
+        }
+
+        function agregarAlCarrito(nombre, precio) {
+            contadorCarrito++;
+            document.getElementById('lbl-carrito').textContent = `Carrito (${contadorCarrito})`;
+            
+            itemsEnCarrito.push({ producto: nombre, precio: precio });
+            alert(`¡"${nombre}" añadido al carrito con éxito!`);
+        }
+
+        function verCarritoAlerta() {
+            if (itemsEnCarrito.length === 0) {
+                alert("Tu carrito está vacío actualmente.");
+                return;
+            }
+
+            let resumen = "Productos en tu carrito:\n\n";
+            let total = 0;
+            itemsEnCarrito.forEach((item, index) => {
+                resumen += `${index + 1}. ${item.producto} - $${item.precio}\n`;
+                total += item.precio;
+            });
+            resumen += `\nTotal Estimado: $${total.toFixed(2)}\n\n¿Deseas confirmar la compra de estos artículos?`;
+
+            if (confirm(resumen)) {
+                if (!usuarioActual) {
+                    alert("Compra cancelada: Debes registrarte primero en el formulario de la página para procesar tu pedido.");
+                    return;
+                }
+
+                let historial = JSON.parse(localStorage.getItem(usuarioActual)) || [];
+                
+                itemsEnCarrito.forEach(item => {
+                    historial.push({
+                        producto: item.producto,
+                        precio: item.precio,
+                        fecha: new Date().toLocaleDateString()
+                    });
+                });
+
+                localStorage.setItem(usuarioActual, JSON.stringify(historial));
+                alert("¡Compra realizada con éxito! Los artículos se han añadido a tu historial.");
+                
+                itemsEnCarrito = [];
+                contadorCarrito = 0;
+                document.getElementById('lbl-carrito').textContent = "Carrito (0)";
+            }
+        }
+
+        function mostrarHistorialSeccion() {
+            if (!usuarioActual) {
+                alert("Por favor regístrate o inicia sesión para poder consultar tu historial.");
+                return;
+            }
+
+            const bloqueHistorial = document.getElementById('historial-bloque');
+            const listaHTML = document.getElementById('historial-lista');
+            const historialData = JSON.parse(localStorage.getItem(usuarioActual)) || [];
+
+            listaHTML.innerHTML = "";
+            bloqueHistorial.style.display = "block";
+
+            if (historialData.length === 0) {
+                listaHTML.innerHTML = "<p style='color: #777;'>Aún no tienes compras guardadas en este usuario.</p>";
+            } else {
+                historialData.forEach(item => {
+                    listaHTML.innerHTML += `
+                        <div class="history-item">
+                            <div>
+                                <strong>${item.producto}</strong><br>
+                                <small style="color: #888;">Comprado el: ${item.fecha}</small>
+                            </div>
+                            <span style="color: #ff4d4d; font-weight: bold;">$${item.precio}</span>
+                        </div>
+                    `;
+                });
+            }
+            window.scrollTo({top: bloqueHistorial.offsetTop - 80, behavior: 'smooth'});
+        }
+
+        function cerrarSeccionHistorial() {
+            document.getElementById('historial-bloque').style.display = "none";
+        }
+    </script>
+</body>
+</html>
